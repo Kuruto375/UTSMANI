@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kekaisaran Utsmani: Warisan Peradaban</title>
+    
+    <!-- Import Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABEL CSS --- */
+        :root {
+            --primary-color: #1B262C; /* Biru Tua */
+            --secondary-color: #C69C6D; /* Emas */
+            --accent-color: #800000; /* Merah Bata */
+            --bg-light: #F9F7F2; /* Krem */
+            --bg-white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #ECF0F1;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --container-width: 1100px;
+            --spacing-section: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TIPOGRAFI --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            /* Background diset menjadi warna solid jika gambar tidak ada */
+            background-color: #1a1a1a;
+            /* Background image akan mencoba memuat 'hero.jpg' */
+            background-image: url('hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 60px;
+            
+            /* Fallback jika gambar error agar teks tetap terbaca */
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); /* Gelapkan background */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        /* --- SECTIONS UMUM --- */
+        section {
+            padding: var(--spacing-section) 20px;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 10px 10px 0 var(--secondary-color);
+            background-color: #ddd; /* Placeholder warna jika gambar hilang */
+            min-height: 300px;
+            object-fit: cover;
+        }
+
+        /* --- TIMELINE --- */
+        .timeline-section {
+            background-color: var(--bg-white);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .date {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            background: rgba(128, 0, 0, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CULTURE --- */
+        .culture-section {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .culture-section h2 {
+            color: var(--secondary-color);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .culture-item {
+            text-align: center;
+        }
+
+        .culture-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            background-color: #555; /* Placeholder */
+            transition: 0.3s;
+        }
+
+        .culture-item:hover .culture-img {
+            filter: none;
+        }
+
+        /* --- GALLERY (YANG ANDA MINTA) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Agar gambar tidak gepeng */
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 3rem 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icons a {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin: 0 10px;
+        }
+
+        .social-icons a:hover {
+            color: var(--text-light);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-img {
+                margin-bottom: 2rem;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-moon"></i> OTTOMAN
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#about">Sejarah</a></li>
+                    <li><a href="#golden-age">Kejayaan</a></li>
+                    <li><a href="#culture">Budaya</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- BUTUH FILE: hero.jpg -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Kekaisaran Utsmani</h1>
+            <p>Menjelajahi Keagungan, Sejarah, dan Warisan Peradaban Turki yang Mengubah Dunia Selama Enam Abad.</p>
+            <a href="#about" class="btn">Mulai Menjelajah</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <!-- BUTUH FILE: sejarah.jpg -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Asal Usul & Fondasi</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Dari Anatolia hingga Dunia</h3>
+                    <p>Kekaisaran Utsmani (Turki Utsmani) didirikan sekitar tahun 1299 oleh <strong>Osman I</strong> di barat laut Anatolia (Turki modern). Bermula sebagai sebuah beylik (kepangeranan) kecil, negara ini tumbuh menjadi salah satu kekuatan terbesar dalam sejarah dunia.</p>
+                    <p>Utsmani menaklukkan Konstantinopel pada tahun 1453 di bawah pimpinan Sultan Mehmed II (Sang Penakluk), menandai berakhirnya Kekaisaran Romawi Timur dan awal era baru kekuasaan Islam di Eropa Timur.</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li><i class="fa-solid fa-check" style="color:var(--secondary-color)"></i> Berdiri selama lebih dari 600 tahun.</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--secondary-color)"></i> Pusat penyebaran seni, sains, dan perdagangan.</li>
+                    </ul>
+                </div>
+                <div class="about-image-wrapper">
+                    <!-- Gambar lokal -->
+                    <img src="Anatolia.jpeg" alt="Peta Kuno Anatolia" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="golden-age" class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tonggak Sejarah</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <span class="date">1299 - 1453</span>
+                    <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+                    <h3>Pendirian & Ekspansi</h3>
+                    <p>Dimulai dari Osman I, kemudian berlanjut dengan penaklukan kota-kota Balkan dan pengepungan Konstantinopel yang mengubah peta politik dunia.</p>
+                </article>
+                <article class="card">
+                    <span class="date">1520 - 1566</span>
+                    <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <h3> Era Klasik Suleiman</h3>
+                    <p>Masa puncak kejayaan di bawah <strong>Suleiman yang Agung</strong>. Utsmani mengendalikan perdagangan Mediterania dan mencapai batas wilayah terluasnya.</p>
+                </article>
+                <article class="card">
+                    <span class="date">1683 - 1918</span>
+                    <div class="card-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
+                    <h3>Modernisasi & Akhir</h3>
+                    <p>Setelah pengepungan Wina yang gagal, kekaisaran mengalami kemunduran namun mencoba reformasi (Tanzimat). Berakhir resmi pada 1922 setelah Perang Dunia I.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <!-- BUTUH FILE: arsitektur.jpg, kopi.jpg, kaligrafi.jpg -->
+    <section id="culture" class="culture-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Budaya & Warisan</h2>
+            </div>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto; opacity: 0.9;">
+                Kekaisaran Utsmani bukan hanya tentang perang, tetapi juga tentang kemajuan arsitektur, kuliner, dan toleransi sosial yang unik.
+            </p>
+            <div class="culture-grid">
+                <div class="culture-item">
+                    <img src="arsitektur.jpg" alt="Arsitektur Utsmani" class="culture-img">
+                    <h4>Arsitektur Megah</h4>
+                    <p style="font-size: 0.9rem; margin-bottom:0;">Karya Mimar Sinan, seperti Masjid Biru dan Hagia Sophia yang direnovasi.</p>
+                </div>
+                <div class="culture-item">
+                    <img src="kopi-turki.jpeg" alt="Kopi Turki" class="culture-img">
+                    <h4>Budaya Kuliner</h4>
+                    <p style="font-size: 0.9rem; margin-bottom:0;">Membawa kopi, baklava, dan kebab ke panggung dunia.</p>
+                </div>
+                <div class="culture-item">
+                    <img src="Seni-kaligrafi.jpeg" alt="Seni Kaligrafi" class="culture-img">
+                    <h4>Seni Islam</h4>
+                    <p style="font-size: 0.9rem; margin-bottom:0;">Perkembangan kaligrafi Arab, seni ukir kayu, dan tekstil karpet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (HANYA FILE .JPG) -->
+    <!-- BUTUH FILE: galeri1.jpg, galeri2.jpg, galeri3.jpg, galeri4.jpg -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Visual</h2>
+            </div>
+            <div class="gallery-grid">
+                
+                <!-- Foto 1 -->
+                <div class="gallery-item">
+                    <img src="Istana-topkapi.jpeg" alt="Istana Topkapi">
+                    <div class="overlay"><h4>Istana Topkapi</h4></div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="gallery-item">
+                    <img src="masjid-biru.jpeg" alt="Masjid Biru">
+                    <div class="overlay"><h4>Masjid Biru</h4></div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="gallery-item">
+                    <img src="Para-janissari.jpeg" alt="Para Janissari">
+                    <div class="overlay"><h4>Para Janissari</h4></div>
+                </div>
+
+                <!-- Foto 4 -->
+                <div class="gallery-item">
+                    <img src="Constantinople.jpg" alt="Konstantinopel">
+                    <div class="overlay"><h4>Konstantinopel</h4></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">OTTOMAN HISTORY</div>
+            <p>Mengenang kembali peradaban yang menjembatani Timur dan Barat.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <br>
+            <p>&copy; 2023 Warisan Utsmani Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
